@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#260d17">
+<title>Bir Gönül Dolusu Dilek</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--wine:#2a0c18;--wine2:#4b172b;--gold:#d8b879;--cream:#f4e9d5;--ink:#4a2930}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#57243a 0,#2a0c18 52%,#160810 100%);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden}
+button{font:inherit}
+#petals,#sparkles,#fireworks{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#petals{z-index:5}#sparkles{z-index:1}#fireworks{z-index:20}
+.petal{position:absolute;top:-12vh;width:14px;height:20px;border-radius:90% 10% 80% 20%;background:linear-gradient(135deg,#d65b75,#7c1837);opacity:.78;filter:drop-shadow(0 2px 4px #12040a);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),115vh,0) rotate(720deg)}}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#f6dca0;box-shadow:0 0 12px 3px #d8b879;opacity:.55;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.35)}}
+main{position:relative;z-index:2;min-height:100vh}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:36px 18px;position:relative}
+.hero{text-align:center;max-width:760px;animation:rise 1.5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:#e2c994}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.8rem,12vw,7.4rem);line-height:1.05;color:#f4dfb5;text-shadow:0 4px 35px #e0ae6a33;margin:20px 0}
+.hero p{font-size:clamp(1.2rem,3vw,1.65rem);color:#e8d5c6;margin:0 auto 34px}
+.goldline{width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto}
+.primary{border:1px solid #d8b879aa;background:linear-gradient(135deg,#9c5d42,#633047);color:#fff2db;padding:14px 27px;border-radius:999px;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 30px #08030966;transition:.3s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 12px 38px #d8b87933}
+.smallnote{font-size:.95rem!important;color:#cdb7a7!important;margin-top:16px!important}
+.hidden{display:none!important}
+.envelope-wrap{perspective:1000px;width:min(340px,82vw);margin:0 auto 28px;cursor:pointer}
+.envelope{height:210px;position:relative;background:#e8d8bd;border-radius:5px;box-shadow:0 20px 60px #09030888;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#cbb797 50%,transparent 50.7%),linear-gradient(215deg,transparent 49.5%,#d6c4a4 50%,transparent 50.7%)}
+.flap{position:absolute;inset:0 0 auto;height:58%;background:linear-gradient(145deg,#f2e5ce,#cbb48e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease;z-index:3}
+.seal{position:absolute;z-index:4;top:43%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c77b70,#76253b 70%);border:2px solid #d8b879;display:grid;place-items:center;color:#f5dca8;font-family:'Great Vibes';font-size:1.7rem;transition:opacity .4s}
+.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}
+.envelope-label{color:#f5e7d0;font-size:1.15rem;letter-spacing:.08em;margin-top:18px}
+.paper-screen{padding:50px 18px 80px;min-height:100svh}
+.paper{width:min(760px,100%);margin:0 auto;background:linear-gradient(135deg,#f8efdF,#eee0c6);color:var(--ink);padding:clamp(28px,6vw,62px);position:relative;box-shadow:0 25px 90px #08030999;border:1px solid #d6bd91;min-height:650px}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid #c8aa7c;pointer-events:none}
+.paper-head{text-align:center;color:#96604c;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}
+.paper h2{font-family:'Great Vibes';font-size:clamp(2.7rem,8vw,4.3rem);font-weight:400;text-align:center;margin:13px 0 4px;color:#743349}
+.paper .intro{text-align:center;font-style:italic;color:#86675d;font-size:1.2rem;margin:0 0 35px}
+.poem-area{position:relative;max-width:570px;margin:auto;min-height:360px}
+#poem{font-size:clamp(1.23rem,3.3vw,1.55rem);line-height:1.72;white-space:pre-line;text-align:center;letter-spacing:.01em;min-height:330px}
+#pen{position:absolute;width:100px;height:100px;right:-30px;top:0;z-index:4;transform:rotate(-30deg);transform-origin:70% 70%;filter:drop-shadow(2px 5px 4px #543);transition:top .3s,left .3s}
+.pen-svg{width:100%;height:100%}
+.signature{text-align:center;font-family:'Great Vibes';font-size:2.3rem;color:#8a4350;opacity:0;transition:opacity 1.5s;margin-top:16px}
+.signature.show{opacity:1}
+.closing{text-align:center;margin-top:28px;font-size:1.2rem;color:#78554f;opacity:0;transition:opacity 1.5s}
+.closing.show{opacity:1}
+.footer{text-align:center;color:#d7c1a8;padding:28px 15px 50px;font-size:1.05rem}
+.music-control{position:fixed;right:16px;bottom:16px;z-index:30;border:1px solid #d8b87988;background:#2a0c18dd;color:#f4dfb5;border-radius:50px;padding:10px 15px;cursor:pointer;font-size:.95rem;backdrop-filter:blur(8px)}
+#fireworks canvas{width:100%;height:100%}
+@media(max-width:520px){.paper{min-height:690px;padding:28px 22px}.paper:before{inset:8px}#pen{width:75px;height:75px;right:-8px}.envelope{height:180px}.screen{padding:28px 16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="petals"></div><div id="sparkles"></div><div id="fireworks"><canvas id="fx"></canvas></div>
+<main>
+<section class="screen" id="welcome">
+  <div class="hero">
+    <div class="eyebrow">Yeni yılın en güzel dilekleriyle</div>
+    <h1>Gönül Hanım'a...</h1>
+    <div class="goldline"></div>
+    <p>Yeni yılınıza küçük bir tebessüm bırakmak dileğiyle,<br>özenle hazırlanmış bir mektup.</p>
+    <button class="primary" id="start">Sürprizinizi açın</button>
+    <p class="smallnote">Sizin için, güzel dileklerle hazırlandı.</p>
+  </div>
+</section>
+<section class="screen hidden" id="letter">
+  <div style="text-align:center">
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope"><div class="flap"></div><div class="seal">G</div></div>
+      <div class="envelope-label">Size küçük bir mektubum var</div>
+    </div>
+    <button class="primary" id="openLetter">Mektubu açın</button>
+  </div>
+</section>
+<section class="paper-screen hidden" id="poemSection">
+  <article class="paper">
+    <div class="paper-head">Yeni yılınıza özel</div>
+    <h2>Bir Gönül Dolusu Dilek</h2>
+    <p class="intro">Güzel bir kalbe, güzel dileklerle...</p>
+    <div class="poem-area">
+      <div id="poem"></div>
+      <div id="pen" aria-hidden="true">
+        <svg class="pen-svg" viewBox="0 0 120 120">
+          <path d="M22 95 Q20 45 73 10 Q95 1 105 12 Q91 55 35 99Z" fill="#24202a" stroke="#b9965c" stroke-width="2"/>
+          <path d="M28 91 Q61 45 99 13 Q80 61 28 91" fill="#51404d"/>
+          <path d="M26 96 L15 108 L34 101Z" fill="#d6b36e"/>
+          <path d="M15 108 L11 114 L21 111Z" fill="#4a2d2c"/>
+          <path d="M45 79 Q61 58 82 37" stroke="#d8b879" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+    </div>
+    <div class="signature" id="signature">Sevgi ve saygılarımla</div>
+    <div class="closing" id="closing">Yeni yılınız kutlu olsun Gönül Hanım.<br>Sağlık, huzur ve mutluluk dolu nice güzel yıllara...</div>
+  </article>
+  <div class="footer">✦ Her yeni yıl, güzelliklere açılan yeni bir kapı olsun. ✦</div>
+</section>
+</main>
+<button class="music-control" id="musicBtn" title="Müziği açıp kapat">♫ Müzik: kapalı</button>
+<audio id="music" loop preload="none"><source src="piyano.mp3" type="audio/mpeg"></audio>
+<script>
+const $=s=>document.querySelector(s);
+const petals=$('#petals'),sparkles=$('#sparkles');
+for(let i=0;i<22;i++){let p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(10+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.transform=`scale(${.55+Math.random()*.8})`;petals.append(p)}
+for(let i=0;i<48;i++){let s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';sparkles.append(s)}
+const music=$('#music'),musicBtn=$('#musicBtn');
+musicBtn.onclick=async()=>{if(music.paused){try{await music.play();musicBtn.textContent='♫ Müziği kapat'}catch(e){musicBtn.textContent='♫ piyano.mp3 ekleyin'}}else{music.pause();musicBtn.textContent='♫ Müziği aç'}};
+$('#start').onclick=()=>{$('#welcome').classList.add('hidden');$('#letter').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});};
+function openLetter(){const env=$('#envelope');env.classList.add('open');$('#openLetter').disabled=true;$('#openLetter').textContent='Mektup açılıyor...';setTimeout(()=>{$('#letter').classList.add('hidden');$('#poemSection').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});startWriting();launchFireworks()},1050)}
+$('#openLetter').onclick=openLetter;$('#envelopeWrap').onclick=openLetter;
+const lines=[
+'Yeni bir yıl başlıyor, yeni umutlarla,',
+'Dilerim geçsin ömrünüz güzelliklerle.',
+'Yüzünüzden eksilmesin o güzel tebessüm,',
+'Kalbiniz hep huzur bulsun, her mevsim.',
+'',
+'Belki kelimeler yetmez anlatmaya,',
+'Bir insanın değerini, gönülden saymaya.',
+'Ama bilmenizi isterim bu yeni yılda,',
+'Güzellikler hep sizinle olsun hayatta.',
+'',
+'Bir evin sıcaklığı bazen bir annenin duasında,',
+'Bir çocuğun en güzel yanı, annesinin kalbinde saklı aslında.',
+'Dilerim hayat size hep iyilikler sunsun,',
+'Ektiğiniz tüm güzellikler çiçek açıp yolunuzu bulsun.',
+'',
+'Yeni yılınız kutlu olsun,',
+'Gönlünüzden huzur, evinizden bereket eksik olmasın.',
+'Allah size sağlıkla, mutlulukla dolu yıllar nasip etsin.',
+'Dilerim hayat size hak ettiğiniz tüm güzellikleri getirsin.'
+];
+function startWriting(){
+ const target=$('#poem'),pen=$('#pen');let full=lines.join('\n'),i=0;
+ target.textContent='';
+ const timer=setInterval(()=>{
+   target.textContent=full.slice(0,i++);
+   const rect=target.getBoundingClientRect(),paper=$('.poem-area').getBoundingClientRect();
+   const lineHeight=parseFloat(getComputedStyle(target).lineHeight);
+   const charsPerLine=Math.max(24,Math.floor(target.clientWidth/(parseFloat(getComputedStyle(target).fontSize)*.52)));
+   const row=Math.floor(i/charsPerLine);
+   pen.style.top=Math.min(row*lineHeight-22,300)+'px';
+   pen.style.right=(Math.sin(i/8)*8-20)+'px';
+   pen.style.opacity='1';
+   if(i>full.length){clearInterval(timer);pen.style.opacity='0';$('#signature').classList.add('show');setTimeout(()=>$('#closing').classList.add('show'),900)}
+ },42);
+}
+function launchFireworks(){
+ const c=$('#fx'),ctx=c.getContext('2d');let w,h,particles=[];
+ function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+ resize();addEventListener('resize',resize);
+ function burst(){let x=Math.random()*innerWidth,y=innerHeight*(.12+Math.random()*.35),n=45+Math.random()*35;for(let j=0;j<n;j++){let a=Math.PI*2*j/n,v=1.1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70+Math.random()*35,max:105,hue:Math.random()>.5?42:345})}}
+ let last=0;function frame(t){ctx.clearRect(0,0,innerWidth,innerHeight);if(t-last>1250){burst();last=t}
+ particles=particles.filter(p=>p.life-->0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.99;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 75% 72%)`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
